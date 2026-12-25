@@ -53,23 +53,23 @@ const missionSteps = {
   },
   "screen": {
     "label": "Scan both trails",
-    "title": "See what still needs checking.",
-    "copy": "In the proposed fixed-wing sweep, the operator would track which stretches have been screened and where gaps remain."
+    "title": "Scan the full frame on the laptop.",
+    "copy": "As HEC surveys both trails, the Orange Pi streams thermal footage to a ground laptop. YOLO11n checks each full frame. A distant figure beside the stream could be easy to miss."
   },
   "alert": {
     "label": "Flag a possible sighting",
-    "title": "A warm shape beside the stream.",
-    "copy": "A detection box draws attention to a frame near the eastern trail. The operator checks the surrounding image before requesting another pass."
+    "title": "Check the image before turning back.",
+    "copy": "In this scenario, the proposed Magnifier would check enlarged parts of the frame for a figure the first scan missed. The image shown is from a separate baseline test. The Magnifier has yet to be tested."
   },
   "recheck": {
     "label": "Recheck the clearing",
-    "title": "Is the lead worth following?",
-    "copy": "The pilot would return for a closer view. The operator compares both observations against the stream and trail junction. A heat signature alone cannot establish identity."
+    "title": "Is a closer flight worthwhile?",
+    "copy": "The observer compares the crop with the surrounding trail and stream. If the lead looks plausible, the pilot could return for a second view. A heat signature alone cannot establish identity."
   },
   "followup": {
     "label": "Brief the ground crew",
     "title": "Check the eastern trail first.",
-    "copy": "The crew receives the key frame, observation time and review status. The west trail stays on the list while the pilot decides whether to continue or return."
+    "copy": "The observer shares the image, time and nearby landmarks, distinguishing the aircraft’s position from the person’s estimated location. The ground crew checks the east trail first and keeps the west trail on the search plan."
   }
 };
 function selectMission(button) {
@@ -123,4 +123,18 @@ for (const gallery of document.querySelectorAll('[data-gallery]')) {
       for (const frame of frames) frame.hidden = frame.dataset.frame !== button.dataset.select;
     });
   }
+}
+
+const scales = document.querySelectorAll('[data-scale]');
+for (const button of scales) {
+  button.addEventListener('click', () => {
+    const zoom = Number(button.dataset.scale);
+    for (const choice of scales) choice.setAttribute('aria-pressed',String(choice === button));
+    const box = document.getElementById('crop-box');
+    const w=224/zoom, h=168/zoom;
+    for(const [key,val] of Object.entries({x:140-w/2,y:138-h/2,width:w,height:h})) box.setAttribute(key,val);
+    document.getElementById('pixel-target').setAttribute('transform','translate(398 138) scale('+zoom+')');
+    document.getElementById('px-label').textContent=15*zoom+' pixels';
+    document.querySelector('.scale-summary').textContent=(256/zoom)+' × '+(192/zoom)+(zoom===1?' frame':' crop')+' · 6 × (640 ÷ '+(256/zoom)+') = '+(15*zoom)+' pixels tall';
+  });
 }
