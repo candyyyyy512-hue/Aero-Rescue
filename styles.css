@@ -442,3 +442,17 @@ footer { background: var(--deep); color: #e6ede4; padding: 85px 0 40px; min-heig
         margin: 30px 0 35px;
     }
 }
+.mag-layout{display:grid;grid-template-columns:1.1fr 1fr;gap:5%;align-items:center}
+.scale-study{background:var(--deep);color:white;padding:clamp(14px,2.3vw,32px);border-radius:6px}
+.scale-study svg{display:block;width:100%;margin:22px 0}
+.scale-study .lab-controls button{color:white;border-color:#8caaa0}
+.scale-study .lab-controls button[aria-pressed=true]{color:var(--deep);background:var(--orange);border-color:var(--orange)}
+.scale-study small{display:block;margin-top:12px;color:#c6dbd2;line-height:1.55}
+.scale-summary{font-size:clamp(.9rem,1.35vw,1.14rem);font-weight:600;color:#ffca88}
+.scale-notes h3{font-size:1.25rem;line-height:1.2;margin:0 0 9px}
+.scale-notes p{color:var(--muted)}
+.scale-notes p+h3{margin-top:22px}
+#next-step{background:var(--wash)}
+#competition .compare-lead+.compare-lead{margin-top:-14px}
+@media(max-width:930px){.mag-layout{grid-template-columns:1fr;gap:28px}.scale-study{max-width:650px}}
+@media(max-width:520px){.scale-study .lab-controls button{font-size:.8rem;padding:8px}.hero .hero-lead{font-size:.95rem}}
